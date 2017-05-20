@@ -78,10 +78,24 @@ Agora temos o Controlador.setListaProdutos(carregarProdutos()) (Lembre que carre
 
 Essa classe Controlador será pai de todas as classes controladoras dos arquivos .fxml (A tela da página inicial, a tela do funcionário, a tela do carrinho de compras...). Se formos olhar esse método estático setListaProdutos, vemos que ele apenas atribui a lista passada como parâmetro na sua própria lista, que, por sinal, também é static. Ter uma variável static quer dizer que seu conteúdo será compartilhado por qualquer instância da classe (Ou subclasses). Isso significa que podemos ter uma lista de produtos que poderá ser acessada por todas as telas, sem precisar de mais funções. Isso também pode ser feito, futuramente, para a lista do carrinho de vendas, facilitando nosso trabalho.
 
+### Sobre o carregamento de produtos
+
 Ai você para e me pergunta:
 > E daí? Pra quê ter todo esse sistema de carregamento de produtos?
 
 Tendo isso feito, nós podemos programar outras partes do sistema da loja (Cadastro, venda, carrinho) sem depender do sistema de cadastro de produtos. Se não a gente não tivesse esse sistema de carregamento, teríamos que esperar que outro integrante do grupo fizesse o sistema de cadastro e ainda ter que cadastrar toda hora que for rodar o projeto. Com esse sistema de carregar produtos, teremos mais agilidade nas próximas etapas do desenvolvimento do trabalho.
+
+Agora, deixe-me explicar como funciona esses nomes estranhos que estão nos arquivos. Vamos com um exemplo. Suponha que você queira adicionar o clássico CD da Xuxa ao projeto.
+
+![](https://upload.wikimedia.org/wikipedia/pt/b/bd/XSPB_2.jpg)
+
+Dê uma olhada na classe CD. Ela precisa de um título, autor, ano, preço e a imagem.
+
+Bom, já temos a imagem. O nome do CD é Só para Baixinhos 2, a autora é a Xuxa Meneghel, foi lançado em 2001 e o preço... digamos... R$ 9,99 reais.
+
+Como fazemos pra colocar no nosso trabalho? Simples. Dê um clique direito, salve a imagem na pasta imagens/cds do trabalho e coloque o nome no padrão. Se você prestou atenção na explicação, perceberá que as informações estão separadas com o caractere "-" e na ordem do construtor da classe. No geral, a fórmula é: titulo-autor-ano-preço- (Sim, precisa desse último traço). Então, compilando todas as informações, o nome do arquivo ficará Só para Baixinhos 2-Xuxa Meneghel-2001-9.99-. Salve, dê f5 no Eclipse, compile e pronto, o exclusivo CD da Xuxa já está na nossa loja!
+
+![](http://i.imgur.com/r8zcZ7X.jpg)
 
 Bora continuar logo que eu quero terminar de escrever essa página hoje.
 
