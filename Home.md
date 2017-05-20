@@ -1,6 +1,6 @@
 **Em construção**
 
-Tô criando essa wiki pra explicar sobre o código do projeto e a organização de arquivos do mesmo. Se, ainda assim, ficarem com dúvidas, me avisem, por favor.
+Tô criando essa wiki pra explicar sobre o código do projeto e a organização de arquivos do mesmo. Se, ainda assim, ficarem com dúvidas, me avisem porra.
 ***
 # Estrutura de arquivos
 
