@@ -69,15 +69,35 @@ Pronto. Aqui fazemos uma instância da classe Livro, passando como parâmetro as
 
 Os outros laços são praticamente a mesma coisa, só que para as pasta de DVDs e CDs. Só mudam alguns nomes de variáveis. Terminamos essa parte de carregar os produtos, vamos voltar para a função start.
 
-### Enviando nossa lista de produtos para a classe Controlador e carregando os .fxmls
+### Enviando nossa lista de produtos para a classe Controlador
 
-Vamos ver o que temos pela frente.
-
-![](http://i.imgur.com/uX5ue4Z.jpg)
+Voltando para aquela linha...
+> Controlador.setListaProdutos(carregarProdutos());
 
 Agora temos o Controlador.setListaProdutos(carregarProdutos()) (Lembre que carregarProdutos() retorna a lista de produtos).
 
 Essa classe Controlador será pai de todas as classes controladoras dos arquivos .fxml (A tela da página inicial, a tela do funcionário, a tela do carrinho de compras...). Se formos olhar esse método estático setListaProdutos, vemos que ele apenas atribui a lista passada como parâmetro na sua própria lista, que, por sinal, também é static. Ter uma variável static quer dizer que seu conteúdo será compartilhado por qualquer instância da classe (Ou subclasses). Isso significa que podemos ter uma lista de produtos que poderá ser acessada por todas as telas, sem precisar de mais funções. Isso também pode ser feito, futuramente, para a lista do carrinho de vendas, facilitando nosso trabalho.
+
+Ai você para e me pergunta:
+> E daí? Pra quê ter todo esse sistema de carregamento de produtos?
+
+Tendo isso feito, nós podemos programar outras partes do sistema da loja (Cadastro, venda, carrinho) sem depender do sistema de cadastro de produtos. Se não a gente não tivesse esse sistema de carregamento, teríamos que esperar que outro integrante do grupo fizesse o sistema de cadastro e ainda ter que cadastrar toda hora que for rodar o projeto. Com esse sistema de carregar produtos, teremos mais agilidade nas próximas etapas do desenvolvimento do trabalho.
+
+Bora continuar logo que eu quero terminar de escrever essa página hoje.
+
+### Carregando os arquivos .fxml
+
+Vamos ver o que temos pela frente...
+
+![](http://i.imgur.com/uX5ue4Z.jpg)
+
+Lembra do getClass.getResource()? Olha ele aí denovo. Dessa vez, estamos utilizando uma outra classe do JavaFX - **FXMLLoader** - para, como o próprio nome sugere, carregar os arquivos .fxml. Só que tem uma coisa: você percebeu que temos uma variável root e outra uma lista fxml. Por que o root não está nessa lista fxml?
+
+Não tem muito segredo. Se você for no .fxml que está sendo carregado, verá que ele tem apenas uma barra superior e um grande espaço em branco, enquanto que, se você for nos outros .fxmls, irá perceber que eles tem um conteúdo em baixo e um espaço pequeno em cima.
+
+A ideia é colocar o .fxml com a barra superior como elemento fixo da nossa cena, sendo os outros, consequentemente, passíveis de serem excluidos e adicionados, fazendo mudar o conteúdo da nossa aplicação a medida que o usuário interage com ele. Tudo isso será gerenciado pela classe GerenciadorCenas, que irá receber a janela, o root e os outros fxmls para tratar disso.
+
+Acabou o Main por aqui. Se quiser continuar lendo, vá para a página da classe GerenciadorCenas na barra lateral do começo da página.
 
 
 
