@@ -53,7 +53,39 @@ Isso condiz com um daqueles laços de repetição do nosso algoritmo. Nesse caso
 Vamos entender a primeira linha: 
 > informacoes = arquivo.getName().split("-");
 
-Esse arquivo.getName() já podemos deduzir que retornará uma string com o nome do arquivo
+Esse arquivo.getName() já podemos deduzir que retornará uma string com o nome do arquivo, mas ainda não sabemos o que seria esse split("-"). O que ela faz é simples: ela irá dividir o nome do arquivo em outras Strings de acordo com o que foi passado por parâmetro. Por exemplo, se eu tiver uma string de conteúdo um-dois-três, ela "cortará" o caractere "-" e retornará um vetor de três posições, sendo a primeira "um", a segunda "dois" e a terceira "três". Isso é útil para pegar as informações do nosso produto. Se você for na pasta imagens e for em alguma das pastas, perceberá que os arquivos estão nomeados com um padrão. Explicarei melhor esse padrão mais em baixo. Por agora, vamos continuar a execução do código...
+
+![](http://i.imgur.com/v7abnEF.jpg)
+
+A próxima linha é:
+> capa = new Image(arquivo.toPath().toUri().toString());
+
+Eu vou ser bem sincero aqui com você: eu não entendo quase porra nenhuma do que esse Uri deve ser. Só sabia que, na hora que estava escrevendo, o construtor da classe Image precisava de um parâmetro com uma String formata com esse tal de Uri. Eu só fui tentando achar nas funções algo que fizesse o que ela queria. Se quiser ler sobre esse Uri, pode ser uma boa ideia olhar no link https://pt.stackoverflow.com/questions/43224/qual-a-diferen%C3%A7a-entre-url-e-uri. Mas não acho que será muito importante saber disso.
+
+Vamos continuar...
+> produtos.add(new Livro(informacoes[0], informacoes[1], informacoes[2], Double.parseDouble(informacoes[3]), capa));
+
+Pronto. Aqui fazemos uma instância da classe Livro, passando como parâmetro as informações que ela precisa (Nome, autor, categoria, preço e imagem), informações essas que pegamos no nome do próprio arquivo.
+
+Os outros laços são praticamente a mesma coisa, só que para as pasta de DVDs e CDs. Só mudam alguns nomes de variáveis. Terminamos essa parte de carregar os produtos, vamos voltar para a função start.
+
+### Enviando nossa lista de produtos para a classe Controlador e carregando os .fxmls
+
+Vamos ver o que temos pela frente.
+
+![](http://i.imgur.com/uX5ue4Z.jpg)
+
+Agora temos o Controlador.setListaProdutos(carregarProdutos()) (Lembre que carregarProdutos() retorna a lista de produtos).
+
+Essa classe Controlador será pai de todas as classes controladoras dos arquivos .fxml (A tela da página inicial, a tela do funcionário, a tela do carrinho de compras...). Se formos olhar esse método estático setListaProdutos, vemos que ele apenas atribui a lista passada como parâmetro na sua própria lista, que, por sinal, também é static. Ter uma variável static quer dizer que seu conteúdo será compartilhado por qualquer instância da classe (Ou subclasses). Isso significa que podemos ter uma lista de produtos que poderá ser acessada por todas as telas, sem precisar de mais funções. Isso também pode ser feito, futuramente, para a lista do carrinho de vendas, facilitando nosso trabalho.
+
+
+
+
+
+
+
+
 
 
 
