@@ -97,19 +97,4 @@ Não tem muito segredo. Se você for no .fxml que está sendo carregado, verá q
 
 A ideia é colocar o .fxml com a barra superior como elemento fixo da nossa cena, sendo os outros, consequentemente, passíveis de serem excluidos e adicionados, fazendo mudar o conteúdo da nossa aplicação a medida que o usuário interage com ele. Tudo isso será gerenciado pela classe GerenciadorCenas, que irá receber a janela, o root e os outros fxmls para tratar disso.
 
-Acabou o Main por aqui. Se quiser continuar lendo, vá para a página da classe GerenciadorCenas na barra lateral do começo da página.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Acabou o Main por aqui. Se quiser continuar lendo, vá para a página da classe [**GerenciadorCenas**](https://github.com/Juniorr452/PEA/wiki/GerenciadorCenas).
